@@ -1,14 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Caja de texto</title>
 </head>
 
 <body>
-    <h1>Hola mundo</h1>
+
+    <h3>Escribe un texto</h3>
+
+    <input type="text" id="texto" placeholder="Escribe algo...">
+
+    <script>
+        //sirve para enviar el texto al presionar la tecla Enter en lugar de hacer clic en un botón "Enviar" y muestra la pantalla de alerta con el texto ingresado.
+       
+        document.getElementById("texto").addEventListener("keypress", function (event) {
+
+            if (event.key === "Enter") {
+                let contenido = document.getElementById("texto").value;
+                alert("Texto ingresado: " + contenido);
+            }
+
+        });
+    </script>
+
 </body>
 
 </html>
