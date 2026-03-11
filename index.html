@@ -1,27 +1,110 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 
 <head>
-    <title>Caja de texto</title>
+    <meta charset="UTF-8">
+    <title>Ejercicio JavaScript</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #e9eef3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .caja {
+            background: white;
+            padding: 35px;
+            width: 320px;
+            border-radius: 12px;
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            background: #4a90e2;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #357ABD;
+        }
+    </style>
 </head>
 
 <body>
 
-    <h3>Escribe un texto</h3>
+    <div class="caja" id="caja">
+        <h2>Ejercicio</h2>
 
-    <input type="text" id="texto" placeholder="Escribe algo...">
+        <p>Escribe un texto:</p>
+
+        <input type="text" id="cajaTexto" placeholder="Escribe algo y presiona Enter">
+
+        <button id="btnColor">Cambiar colores</button>
+    </div>
 
     <script>
-        //sirve para enviar el texto al presionar la tecla Enter en lugar de hacer clic en un botón "Enviar" y muestra la pantalla de alerta con el texto ingresado.
-       
-        document.getElementById("texto").addEventListener("keypress", function (event) {
 
+        // CAJA DE TEXTO
+        let cajaTexto = document.getElementById("cajaTexto");
+
+        cajaTexto.addEventListener("keypress", function (event) {
             if (event.key === "Enter") {
-                let contenido = document.getElementById("texto").value;
-                alert("Texto ingresado: " + contenido);
+                alert("Texto ingresado: " + cajaTexto.value);
+            }
+        });
+
+
+        // CAMBIO DE COLORES
+        let estado = 0;
+        let caja = document.getElementById("caja");
+
+        document.getElementById("btnColor").addEventListener("click", function () {
+
+            estado++;
+
+            if (estado === 1) {
+                document.body.style.backgroundColor = "white";
+                document.body.style.color = "black";
+                caja.style.backgroundColor = "#f2f2f2";
+            }
+
+            else if (estado === 2) {
+                document.body.style.backgroundColor = "black";
+                document.body.style.color = "white";
+                caja.style.backgroundColor = "#333";
+            }
+
+            else if (estado === 3) {
+                document.body.style.backgroundColor = "lightblue";
+                document.body.style.color = "red";
+                caja.style.backgroundColor = "#87cefa";
+                estado = 0;
             }
 
         });
+
     </script>
 
 </body>
